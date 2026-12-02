@@ -1,0 +1,1124 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>أحمد حشيش — ثلاث جولات</title>
+    <meta
+      name="description"
+      content="أحمد حشيش — مطور متكامل. ثلاثة أنظمة، ثلاث جولات. بورتفوليو سينمائي 2.5D."
+    />
+    <meta name="theme-color" content="#0A0A0B" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- ضفنا خط Cairo للعربي -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Cairo:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- ============ التعديلات الجديدة (تظبيط النصوص وإضافة المشاريع) ============ -->
+    <style>
+      /* --- تظبيط نص صفحة التعريفي (About) --- */
+      .about__r {
+        direction: rtl;
+        text-align: right;
+      }
+      .about__lead,
+      .about__r p {
+        font-family: "Cairo", sans-serif !important;
+        font-size: 1.15rem !important;
+        line-height: 1.9 !important;
+        color: #ede8dd !important;
+        margin-bottom: 20px;
+      }
+      .caps li {
+        font-family: "Cairo", sans-serif !important;
+        direction: rtl;
+        text-align: right;
+        font-size: 1rem !important;
+        margin-bottom: 12px;
+        color: #d1d1d1 !important;
+      }
+      .about__l h2,
+      .about__l .eyebrow {
+        direction: rtl;
+        text-align: right;
+      }
+      .about__l h2 {
+        font-family: "Cairo", sans-serif !important;
+        font-weight: 700;
+      }
+
+      /* --- تنسيق سكشن المشاريع الجديد --- */
+      .projects-sec {
+        padding: 100px 5vw;
+        background: #0a0a0b;
+        position: relative;
+        z-index: 10;
+      }
+      .projects__head {
+        margin-bottom: 40px;
+        text-align: right;
+        direction: rtl;
+      }
+      .projects__head h2 {
+        font-family: "Cairo", sans-serif !important;
+        font-weight: 700;
+        font-size: 3rem;
+        margin-bottom: 2rem;
+      }
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+      }
+      .proj-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(237, 232, 221, 0.1);
+        border-radius: 12px;
+        padding: 2.5rem 2rem;
+        direction: rtl;
+        text-align: right;
+        transition: all 0.4s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .proj-card:hover {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(255, 154, 60, 0.5);
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      }
+      .proj-card h3 {
+        font-size: 2rem;
+        color: #fff;
+        margin-bottom: 1rem;
+        font-family: "Cairo", sans-serif;
+        font-weight: 700;
+      }
+      .proj-card p {
+        color: #a0a0a5;
+        font-family: "Cairo", sans-serif;
+        line-height: 1.7;
+        margin-bottom: 2rem;
+        flex-grow: 1;
+      }
+      .proj-tags {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 1.5rem;
+        justify-content: flex-end;
+      }
+      .proj-tags span {
+        background: rgba(255, 154, 60, 0.1);
+        color: #ff9a3c;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        border: 1px solid rgba(255, 154, 60, 0.2);
+      }
+      .proj-btn {
+        display: inline-block;
+        color: #ede8dd;
+        text-decoration: none;
+        border-bottom: 1px solid #ede8dd;
+        padding-bottom: 5px;
+        width: fit-content;
+        align-self: flex-end;
+        transition: color 0.3s;
+      }
+      .proj-btn:hover {
+        color: #ff9a3c;
+        border-color: #ff9a3c;
+      }
+      @media (max-width: 900px) {
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* تظبيط عناوين الكروت بتاعة المسدس */
+      .card__title {
+        font-family: "Cairo", sans-serif !important;
+        font-weight: 700;
+      }
+      .card__desc {
+        font-family: "Cairo", sans-serif !important;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body class="is-loading in-stage">
+    <!-- ============ ملف الصوت ============ -->
+    <audio
+      id="gunSound"
+      src="https://actions.google.com/sounds/v1/weapons/gunshot.ogg"
+      preload="auto"
+    ></audio>
+
+    <!-- ============ SHARED SVG DEFS ============ -->
+    <svg
+      class="svg-defs"
+      width="0"
+      height="0"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <linearGradient id="g-metal" x1="0" y1="0" x2="0.35" y2="1">
+          <stop offset="0" stop-color="#5a606c" />
+          <stop offset=".3" stop-color="#2a2d34" />
+          <stop offset=".7" stop-color="#17181c" />
+          <stop offset="1" stop-color="#0c0d0f" />
+        </linearGradient>
+        <linearGradient id="g-barrel" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#6a707d" />
+          <stop offset=".22" stop-color="#30343c" />
+          <stop offset=".6" stop-color="#16171b" />
+          <stop offset="1" stop-color="#0a0a0c" />
+        </linearGradient>
+        <linearGradient id="g-cyl" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#666c79" />
+          <stop offset=".18" stop-color="#363a43" />
+          <stop offset=".55" stop-color="#1a1c21" />
+          <stop offset="1" stop-color="#0a0a0c" />
+        </linearGradient>
+        <linearGradient id="g-flute" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#000" stop-opacity=".85" />
+          <stop offset="1" stop-color="#0b0b0d" stop-opacity=".95" />
+        </linearGradient>
+        <linearGradient id="g-wood" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#7a4424" />
+          <stop offset=".5" stop-color="#3f1f0e" />
+          <stop offset="1" stop-color="#1b0d06" />
+        </linearGradient>
+        <linearGradient id="g-brass" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f3dc92" />
+          <stop offset=".5" stop-color="#C9A24B" />
+          <stop offset="1" stop-color="#6e531b" />
+        </linearGradient>
+        <linearGradient id="g-rim" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#EDE8DD" stop-opacity=".8" />
+          <stop offset="1" stop-color="#EDE8DD" stop-opacity="0" />
+        </linearGradient>
+        <radialGradient id="g-round" cx=".35" cy=".3" r=".9">
+          <stop offset="0" stop-color="#5b616e" />
+          <stop offset=".45" stop-color="#23262c" />
+          <stop offset="1" stop-color="#0a0a0c" />
+        </radialGradient>
+        <radialGradient id="g-flash-o">
+          <stop offset="0" stop-color="#fff2c8" />
+          <stop offset=".35" stop-color="#FF9A3C" />
+          <stop offset="1" stop-color="#FF4A1C" stop-opacity="0" />
+        </radialGradient>
+
+        <path id="p-barrel" d="M396 108 H872 L882 116 V154 L872 162 H396Z" />
+        <path id="p-rib" d="M420 96 H858 L868 108 H420Z" />
+        <path id="p-lug" d="M396 162 H690 L676 190 H396Z" />
+        <path
+          id="p-frame"
+          d="M172 58 H402 V216 H326 L266 240 L216 254 L178 168 L160 100 Q158 58 172 58Z"
+        />
+        <path
+          id="p-grip"
+          d="M152 134 L266 238 L252 300 Q238 362 212 398 Q184 424 142 414 Q118 406 126 378 Q142 300 130 222 Q124 168 152 134Z"
+        />
+      </defs>
+    </svg>
+
+    <!-- ============ OVERLAYS ============ -->
+    <div class="flash" id="flash" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="cursor" id="cursor" aria-hidden="true">
+      <span class="cursor__ring"></span><span class="cursor__cross"></span
+      ><span class="cursor__dot"></span>
+    </div>
+
+    <!-- ============ LOADER ============ -->
+    <div class="loader" id="loader" role="status" aria-label="جاري التحميل">
+      <div class="loader__top mono">
+        <span>أحمد حشيش</span><span>جاري تحميل الغرف</span>
+      </div>
+      <svg
+        class="loader__cyl"
+        id="loaderCyl"
+        viewBox="-170 -170 340 340"
+        aria-hidden="true"
+      >
+        <g id="lc">
+          <circle
+            r="156"
+            fill="url(#g-round)"
+            stroke="#EDE8DD"
+            stroke-opacity=".22"
+            stroke-width="1.5"
+          />
+          <circle
+            r="146"
+            fill="none"
+            stroke="#000"
+            stroke-opacity=".6"
+            stroke-width="2"
+          />
+          <g id="loaderChambers"></g>
+          <circle r="26" fill="#0a0a0c" stroke="#EDE8DD" stroke-opacity=".25" />
+          <circle r="9" fill="#2a2d34" />
+          <g id="loaderBullets"></g>
+        </g>
+      </svg>
+      <div class="loader__count mono">
+        <span id="loadN">00</span><i> / </i>03
+      </div>
+    </div>
+
+    <!-- ============ HUD ============ -->
+    <header class="top">
+      <a
+        class="brand"
+        href="#stage"
+        data-go="top"
+        aria-label="أحمد حشيش — الأعلى"
+        ><span class="serif">A<i>.</i>H</span></a
+      >
+      <nav class="nav mono" aria-label="التنقل الرئيسي">
+        <a href="#stage" data-go="top">أعمالي</a>
+        <a href="#about" data-go="about">نبذة</a>
+        <a href="#contact" data-go="contact">تواصل</a>
+        <button id="soundBtn" type="button" aria-pressed="false">
+          <span class="eq"><i></i><i></i><i></i></span
+          ><span id="soundTxt">الصوت مغلق</span>
+        </button>
+      </nav>
+    </header>
+
+    <div class="hud hud--count" aria-live="polite">
+      <div class="pips"><i></i><i></i><i></i></div>
+      <div class="count mono">
+        <span class="count__mask"><span id="countN">03</span></span
+        ><span class="count__of"> / 03</span>
+      </div>
+      <span class="count__lbl mono">جولات</span>
+    </div>
+    <div class="hud hud--hint mono">
+      <span class="hint__bar"></span
+      ><span id="hintTxt">اسحب للإطلاق — اضغط أو مرر</span>
+    </div>
+
+    <main>
+      <!-- ============ THE STAGE (pinned) ============ -->
+      <section class="stage" id="stage" aria-label="أعمال مختارة">
+        <div class="stage-shake" id="stageShake">
+          <div class="backdrop" aria-hidden="true">
+            <div class="spot"></div>
+            <div class="mood" id="mood"></div>
+            <div class="floor"></div>
+            <div class="dust" id="dust"></div>
+          </div>
+
+          <div class="hero-name" id="heroName">
+            <p class="hero-tag mono">
+              <span>مطور متكامل</span><i>/</i><span>3 أنظمة</span><i>/</i
+              ><span>3 جولات</span>
+            </p>
+            <h1 aria-label="Ahmed Hashish">
+              <span class="line" aria-hidden="true">AHMED</span
+              ><span class="line" aria-hidden="true">HASHISH</span>
+            </h1>
+          </div>
+
+          <!-- ========== THE GUN (2.5D layered) ========== -->
+          <div class="gun-pos" id="gunPos" aria-hidden="true">
+            <div class="gun-recoil" id="gunRecoil">
+              <div class="gun-rig" id="gunRig">
+                <div class="gun-floor"></div>
+
+                <svg class="layer" viewBox="0 0 900 420" style="--z: -60px">
+                  <g fill="#050506">
+                    <use href="#p-barrel" />
+                    <use href="#p-rib" />
+                    <use href="#p-lug" />
+                    <use href="#p-frame" />
+                    <use href="#p-grip" />
+                  </g>
+                </svg>
+                <svg class="layer" viewBox="0 0 900 420" style="--z: -45px">
+                  <g fill="#070708">
+                    <use href="#p-barrel" />
+                    <use href="#p-rib" />
+                    <use href="#p-lug" />
+                    <use href="#p-frame" />
+                    <use href="#p-grip" />
+                  </g>
+                </svg>
+                <svg class="layer" viewBox="0 0 900 420" style="--z: -30px">
+                  <g fill="#0a0a0c">
+                    <use href="#p-barrel" />
+                    <use href="#p-rib" />
+                    <use href="#p-lug" />
+                    <use href="#p-frame" />
+                    <use href="#p-grip" />
+                  </g>
+                </svg>
+                <svg class="layer" viewBox="0 0 900 420" style="--z: -15px">
+                  <g fill="#0e0f12">
+                    <use href="#p-barrel" />
+                    <use href="#p-rib" />
+                    <use href="#p-lug" />
+                    <use href="#p-frame" />
+                    <use href="#p-grip" />
+                  </g>
+                </svg>
+
+                <svg class="layer" viewBox="0 0 900 420" style="--z: 6px">
+                  <use
+                    href="#p-grip"
+                    fill="url(#g-wood)"
+                    stroke="#000"
+                    stroke-width="2"
+                  />
+                  <g
+                    fill="none"
+                    stroke="#000"
+                    stroke-opacity=".3"
+                    stroke-width="1.5"
+                  >
+                    <path d="M150 170 Q170 280 160 395" />
+                    <path d="M172 190 Q196 290 186 400" />
+                    <path d="M198 214 Q226 300 214 396" />
+                  </g>
+                  <path
+                    d="M152 134 Q124 168 130 222 Q142 300 126 378"
+                    fill="none"
+                    stroke="#EDE8DD"
+                    stroke-opacity=".22"
+                    stroke-width="2"
+                  />
+                  <circle
+                    cx="206"
+                    cy="290"
+                    r="11"
+                    fill="url(#g-brass)"
+                    stroke="#000"
+                    stroke-width="1.5"
+                  />
+                  <circle cx="206" cy="290" r="4" fill="#3a2a0c" />
+                </svg>
+
+                <svg class="layer" viewBox="0 0 900 420" style="--z: 22px">
+                  <use
+                    href="#p-lug"
+                    fill="url(#g-metal)"
+                    stroke="#000"
+                    stroke-width="2"
+                  />
+                  <rect
+                    x="420"
+                    y="168"
+                    width="270"
+                    height="14"
+                    rx="7"
+                    fill="url(#g-barrel)"
+                    stroke="#000"
+                    stroke-width="1.5"
+                  />
+                  <use
+                    href="#p-barrel"
+                    fill="url(#g-barrel)"
+                    stroke="#000"
+                    stroke-width="2"
+                  />
+                  <use
+                    href="#p-rib"
+                    fill="url(#g-metal)"
+                    stroke="#000"
+                    stroke-width="1.5"
+                  />
+                  <use
+                    href="#p-frame"
+                    fill="url(#g-metal)"
+                    stroke="#000"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                  />
+                  <rect
+                    x="248"
+                    y="70"
+                    width="154"
+                    height="132"
+                    fill="#060607"
+                  />
+                  <path
+                    d="M172 60 H400"
+                    fill="none"
+                    stroke="url(#g-rim)"
+                    stroke-width="2.5"
+                  />
+                  <path
+                    d="M402 110 H870"
+                    fill="none"
+                    stroke="#EDE8DD"
+                    stroke-opacity=".28"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M178 168 L160 100"
+                    fill="none"
+                    stroke="#EDE8DD"
+                    stroke-opacity=".3"
+                    stroke-width="2"
+                  />
+                  <g fill="#0a0a0c" stroke="#EDE8DD" stroke-opacity=".25">
+                    <circle cx="196" cy="150" r="7" />
+                    <circle cx="214" cy="226" r="5" />
+                  </g>
+                  <text
+                    x="440"
+                    y="140"
+                    font-family="JetBrains Mono, monospace"
+                    font-size="12"
+                    letter-spacing="5"
+                    fill="#EDE8DD"
+                    fill-opacity=".38"
+                  >
+                    AH · MODEL 03 · THREE ROUNDS
+                  </text>
+                </svg>
+
+                <svg class="layer" viewBox="0 0 900 420" style="--z: 36px">
+                  <rect
+                    x="246"
+                    y="76"
+                    width="142"
+                    height="118"
+                    rx="12"
+                    fill="url(#g-cyl)"
+                    stroke="#000"
+                    stroke-width="2"
+                  />
+                  <g id="flutes"></g>
+                  <rect
+                    x="246"
+                    y="76"
+                    width="16"
+                    height="118"
+                    rx="8"
+                    fill="#0c0c0e"
+                    opacity=".6"
+                  />
+                  <rect
+                    x="372"
+                    y="76"
+                    width="16"
+                    height="118"
+                    rx="8"
+                    fill="#0c0c0e"
+                    opacity=".6"
+                  />
+                  <path
+                    d="M252 80 H382"
+                    fill="none"
+                    stroke="#EDE8DD"
+                    stroke-opacity=".35"
+                    stroke-width="2"
+                  />
+                </svg>
+
+                <svg class="layer" viewBox="0 0 900 420" style="--z: 26px">
+                  <g id="hammer">
+                    <path
+                      d="M184 94 L146 44 Q138 28 156 26 L182 22 Q196 28 204 62 L214 94Z"
+                      fill="url(#g-metal)"
+                      stroke="#000"
+                      stroke-width="2"
+                      stroke-linejoin="round"
+                    />
+                    <g stroke="#000" stroke-opacity=".6" stroke-width="2">
+                      <path d="M150 38 L170 34" />
+                      <path d="M154 46 L176 42" />
+                      <path d="M160 54 L182 50" />
+                    </g>
+                    <path
+                      d="M146 44 Q138 28 156 26"
+                      fill="none"
+                      stroke="#EDE8DD"
+                      stroke-opacity=".45"
+                      stroke-width="2"
+                    />
+                    <circle
+                      cx="190"
+                      cy="92"
+                      r="6"
+                      fill="#0a0a0c"
+                      stroke="#EDE8DD"
+                      stroke-opacity=".25"
+                    />
+                  </g>
+                </svg>
+
+                <svg class="layer" viewBox="0 0 900 420" style="--z: 30px">
+                  <path
+                    d="M268 252 Q288 322 350 316 Q394 310 398 214"
+                    fill="none"
+                    stroke="#000"
+                    stroke-width="13"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M268 252 Q288 322 350 316 Q394 310 398 214"
+                    fill="none"
+                    stroke="url(#g-metal)"
+                    stroke-width="9"
+                    stroke-linecap="round"
+                  />
+                  <g id="trigger">
+                    <path
+                      d="M328 230 Q320 268 338 294 L352 288 Q340 262 346 230Z"
+                      fill="url(#g-metal)"
+                      stroke="#000"
+                      stroke-width="2"
+                    />
+                  </g>
+                </svg>
+
+                <svg class="layer" viewBox="0 0 900 420" style="--z: 70px">
+                  <path
+                    d="M846 98 L852 82 L862 82 L866 98Z"
+                    fill="#0a0a0c"
+                    stroke="#EDE8DD"
+                    stroke-opacity=".35"
+                  />
+                  <rect
+                    x="856"
+                    y="106"
+                    width="26"
+                    height="58"
+                    rx="5"
+                    fill="url(#g-barrel)"
+                    stroke="#000"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M858 110 H880"
+                    stroke="#EDE8DD"
+                    stroke-opacity=".5"
+                    stroke-width="2"
+                  />
+                  <ellipse cx="882" cy="135" rx="3.5" ry="17" fill="#000" />
+                </svg>
+
+                <i class="pt" id="muzzlePt" style="left: 97.8%; top: 32.1%"></i>
+                <i class="pt" id="ejectPt" style="left: 38.9%; top: 16.7%"></i>
+
+                <svg
+                  class="muzzle-flash"
+                  id="muzzleFlash"
+                  viewBox="-100 -100 200 200"
+                >
+                  <polygon id="flashStar" fill="url(#g-flash-o)" />
+                  <polygon id="flashCore" fill="#fff6dc" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========== THE THREE CARDS ========== -->
+          <div class="cards" id="cards">
+            <!-- 01 CLINIC -->
+            <article
+              class="card card--clinic"
+              data-project="clinic"
+              aria-label="المشروع 01 — نظام عيادة طبية متميزة"
+            >
+              <svg
+                class="hb"
+                viewBox="0 0 300 34"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  pathLength="100"
+                  d="M0 17H60l8-9 8 22 9-30 9 34 8-17H140l8-9 8 22 9-30 9 34 8-17H300"
+                />
+              </svg>
+              <span class="glare"></span>
+              <div class="card__in">
+                <header class="card__top">
+                  <span class="num serif">01</span>
+                  <span class="mono card__file">ملف المشروع</span>
+                  <div class="toggle mono">
+                    <button type="button" data-view="mock" class="on">
+                      واجهة</button
+                    ><button type="button" data-view="shot">لقطة</button>
+                  </div>
+                </header>
+                <div class="card__preview">
+                  <div class="mock">
+                    <div class="cal" data-cal></div>
+                    <div class="appt">
+                      <span class="avatar"></span>
+                      <div class="lines"><i></i><i></i></div>
+                      <span class="chip"
+                        ><em class="c-pend">قيد الانتظار</em
+                        ><em class="c-appr">مقبول</em></span
+                      >
+                    </div>
+                  </div>
+                  <div class="screen" aria-hidden="true">
+                    <div class="chrome">
+                      <i></i><i></i><i></i
+                      ><span class="url">your-clinic-site.com</span>
+                    </div>
+                    <div class="shot">
+                      <img alt="" loading="lazy" />
+                      <div class="ph">
+                        <b>لقطة شاشة</b
+                        ><span
+                          >قم بتعيين PROJECTS[0].screenshot في script.js</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <h3 class="card__title serif">
+                  نظام عيادة <em>طبية</em> متميزة
+                </h3>
+                <p class="card__desc">
+                  موقع حجز للأطباء مع لوحة تحكم إدارية، إدارة المواعيد، تسجيل
+                  المرضى والموافقة على الحجوزات.
+                </p>
+                <ul class="tags mono">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JS</li>
+                  <li>Firebase</li>
+                </ul>
+                <footer class="card__foot">
+                  <span class="metric mono"
+                    ><b>تدفق الموافقة</b> / بنقرة واحدة</span
+                  >
+                  <a
+                    class="card__cta mono"
+                    href="#"
+                    target="_blank"
+                    rel="noopener"
+                    >عرض المشروع <span>→</span></a
+                  >
+                </footer>
+              </div>
+            </article>
+
+            <!-- 02 CAFE -->
+            <article
+              class="card card--cafe"
+              data-project="cafe"
+              aria-label="المشروع 02 — نظام إدارة مقهى متميز"
+            >
+              <span class="paper" aria-hidden="true"></span>
+              <span class="ring" aria-hidden="true"></span>
+              <span class="glare"></span>
+              <div class="card__in">
+                <div class="cafe-l">
+                  <header class="card__top">
+                    <span class="num serif">02</span
+                    ><span class="mono card__file">ملف المشروع</span>
+                  </header>
+                  <h3 class="card__title serif">
+                    نظام إدارة <em>مقهى</em> متميز
+                  </h3>
+                  <p class="card__desc">
+                    موقع مقهى مع لوحة تحكم إدارية للمنتجات، عناصر القائمة،
+                    الطلبات ومحتوى العمل.
+                  </p>
+                  <ul class="tags mono">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JS</li>
+                    <li>لوحة تحكم</li>
+                  </ul>
+                  <footer class="card__foot">
+                    <span class="metric mono"
+                      ><b>القائمة + الطلبات</b> / لوحة واحدة</span
+                    >
+                    <a
+                      class="card__cta mono"
+                      href="#"
+                      target="_blank"
+                      rel="noopener"
+                      >عرض المشروع <span>→</span></a
+                    >
+                  </footer>
+                </div>
+                <div class="cafe-r">
+                  <div class="toggle mono">
+                    <button type="button" data-view="mock" class="on">
+                      واجهة</button
+                    ><button type="button" data-view="shot">لقطة</button>
+                  </div>
+                  <div class="card__preview">
+                    <div class="mock">
+                      <div class="steam" aria-hidden="true">
+                        <i></i><i></i><i></i>
+                      </div>
+                      <div class="ticket" id="ticket">
+                        <p class="tk-head mono">
+                          <b>طلب #0427</b><span>طاولة 06</span>
+                        </p>
+                        <p class="tk-line">
+                          <span>2× فلات وايت</span><i></i><b>9.00</b>
+                        </p>
+                        <p class="tk-line">
+                          <span>1× لاتيه بالهيل</span><i></i><b>5.50</b>
+                        </p>
+                        <p class="tk-line">
+                          <span>1× كرواسون</span><i></i><b>3.25</b>
+                        </p>
+                        <p class="tk-line">
+                          <span>1× كولد برو</span><i></i><b>4.00</b>
+                        </p>
+                        <p class="tk-total mono">
+                          <span>الإجمالي</span><b>21.75</b>
+                        </p>
+                        <p class="tk-bar" aria-hidden="true"></p>
+                      </div>
+                    </div>
+                    <div class="screen" aria-hidden="true">
+                      <div class="chrome">
+                        <i></i><i></i><i></i
+                        ><span class="url">your-cafe-site.com</span>
+                      </div>
+                      <div class="shot">
+                        <img alt="" loading="lazy" />
+                        <div class="ph">
+                          <b>لقطة شاشة</b
+                          ><span
+                            >قم بتعيين PROJECTS[1].screenshot في script.js</span
+                          >
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 03 ACCOUNTANT -->
+            <article
+              class="card card--acct"
+              data-project="accountant"
+              aria-label="المشروع 03 — موقع محاسب متكامل"
+            >
+              <span class="glare"></span>
+              <div class="card__in">
+                <header class="card__top">
+                  <span class="num serif">03</span>
+                  <span class="mono card__file">ملف المشروع</span>
+                  <div class="toggle mono">
+                    <button type="button" data-view="mock" class="on">
+                      واجهة</button
+                    ><button type="button" data-view="shot">لقطة</button>
+                  </div>
+                </header>
+                <div class="card__preview">
+                  <div class="mock">
+                    <div class="acct-top">
+                      <div class="chart" aria-hidden="true">
+                        <i style="--h: 38%"></i><i style="--h: 56%"></i
+                        ><i style="--h: 44%"></i><i style="--h: 72%"></i
+                        ><i style="--h: 63%"></i><i style="--h: 92%"></i>
+                      </div>
+                      <ul class="clients mono">
+                        <li><span>CL-014</span><em>مدفوع</em></li>
+                        <li><span>CL-022</span><em class="due">مستحق</em></li>
+                        <li><span>CL-031</span><em>مدفوع</em></li>
+                      </ul>
+                    </div>
+                    <div class="balance">
+                      <small class="mono">صافي الرصيد</small
+                      ><b class="mono" id="balance">0.00</b>
+                    </div>
+                  </div>
+                  <div class="screen" aria-hidden="true">
+                    <div class="chrome">
+                      <i></i><i></i><i></i
+                      ><span class="url">your-accountant-site.com</span>
+                    </div>
+                    <div class="shot">
+                      <img alt="" loading="lazy" />
+                      <div class="ph">
+                        <b>لقطة شاشة</b
+                        ><span
+                          >قم بتعيين PROJECTS[2].screenshot في script.js</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <h3 class="card__title serif">موقع <em>محاسب</em> متكامل</h3>
+                <p class="card__desc">
+                  موقع محاسب مع لوحة تحكم كاملة، معلومات مالية منظمة وإدارة
+                  العملاء.
+                </p>
+                <ul class="tags mono">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JS</li>
+                  <li>لوحة تحكم</li>
+                </ul>
+                <footer class="card__foot">
+                  <span class="metric mono"
+                    ><b>العملاء + المالية</b> / عرض واحد</span
+                  >
+                  <a
+                    class="card__cta mono"
+                    href="#"
+                    target="_blank"
+                    rel="noopener"
+                    >عرض المشروع <span>→</span></a
+                  >
+                </footer>
+              </div>
+            </article>
+          </div>
+
+          <div class="fx" id="fx" aria-hidden="true"></div>
+
+          <!-- ========== EMPTY CHAMBER ========== -->
+          <div class="empty" id="empty">
+            <p class="mono empty__label">00 / 03 — الغرفة فارغة</p>
+            <h2 class="empty__title serif">
+              <span class="ln"><span>لا مزيد من الجولات.</span></span
+              ><span class="ln"
+                ><span><em>لنبدأ من جديد معًا.</em></span></span
+              >
+            </h2>
+            <div class="empty__links mono">
+              <a class="empty__cta" href="#contact" data-go="contact"
+                >ابدأ مشروعًا →</a
+              >
+              <a class="empty__cta" href="#about" data-go="about">نبذة عني ↓</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PROJECTS SECTION (جديد) ============ -->
+      <section class="sec projects-sec" id="projects">
+        <div class="projects__head">
+          <p class="mono eyebrow">( أعمالي )</p>
+          <h2 class="serif">المشاريع <em>الثلاثة</em></h2>
+        </div>
+
+        <div class="projects-grid">
+          <!-- مشروع 1 -->
+          <div class="proj-card">
+            <h3>عـيـادة طبية</h3>
+            <p>
+              نظام حجز متكامل مع لوحة تحكم للمواعيد وإدارة المرضى والموافقة على
+              الحجوزات.
+            </p>
+            <div class="proj-tags mono">
+              <span>HTML</span><span>CSS</span><span>JS</span
+              ><span>Firebase</span>
+            </div>
+            <a
+              href="https://tapip-web.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="proj-btn mono"
+              >← عرض المشروع</a
+            >
+          </div>
+
+          <!-- مشروع 2 -->
+          <div class="proj-card">
+            <h3>كافيه متكامل</h3>
+            <p>
+              موقع مع لوحة تحكم كاملة للمنتجات، القائمة اليومية، إدارة الطلبات
+              ومحتوى العمل.
+            </p>
+            <div class="proj-tags mono">
+              <span>HTML</span><span>CSS</span><span>JS</span
+              ><span>Dashboard</span>
+            </div>
+            <a href="#" class="proj-btn mono">عرض المشروع ←</a>
+          </div>
+
+          <!-- مشروع 3 -->
+          <div class="proj-card">
+            <h3>مـحـاسـب</h3>
+            <p>
+              واجهة مالية متكاملة لإدارة العملاء والأرصدة والتقارير المالية
+              المنظمة.
+            </p>
+            <div class="proj-tags mono">
+              <span>HTML</span><span>CSS</span><span>JS</span
+              ><span>Dashboard</span>
+            </div>
+            <a
+              href="https://dalil-al-shrka.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="proj-btn mono"
+              >← عرض المشروع</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ABOUT ============ -->
+      <section class="sec about" id="about">
+        <div class="about__l">
+          <p class="mono eyebrow">( نبذة )</p>
+          <h2 class="serif">أنظمة، <em>وليست مجرد صفحات.</em></h2>
+        </div>
+        <div class="about__r">
+          <p class="about__lead">
+            أنا أحمد حشيش — مطور متكامل أبني منتجات كاملة: موقع واجهة للعملاء
+            ولوحة التحكم التي تدير العمل خلفه.
+          </p>
+          <p>
+            تدفقات الحجز، إدارة الطلبات، سجلات العملاء، العروض المالية. كل مشروع
+            هنا مبني يدويًا بـ HTML وCSS وJavaScript، مصمم ليبدو راقيًا ويكون
+            قابلًا للاستخدام فعليًا من قبل من يديرون العمل يوميًا.
+          </p>
+          <ul class="caps mono">
+            <li><span>01</span> نظام الحجز و الموافقه علي المواعيد</li>
+            <li><span>02</span> لوحات تحكم للاداره</li>
+            <li><span>03</span>إدارة القوائم والطلبات والمحتوى</li>
+            <li><span>04</span>واجهات العملاء والتقارير الماليه</li>
+            <li><span>05</span> تسجيل الدخول وقاعده البيانات مع Firebase</li>
+          </ul>
+          <div class="stats">
+            <div>
+              <b class="serif" data-count="3">0</b
+              ><span class="mono"> مشاريع منفذه</span>
+            </div>
+            <div>
+              <b class="serif" data-count="3">0</b
+              ><span class="mono">جولات تم إطلاقها</span>
+            </div>
+            <div>
+              <b class="serif">0</b
+              ><span class="mono"> انظمه ومزايا مدمجه</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__t serif">
+          <span
+            >أنظمة الحجز ✦ لوحات التحكم ✦ إدارة الكافيه ✦ بوابات العملاء ✦
+            تقارير الحسابات ✦
+          </span>
+          <span
+            >أنظمة الحجز ✦ لوحات التحكم ✦ إدارة المافيه ✦ بوابات العملاء ✦
+            تقارير الحسابات ✦
+          </span>
+        </div>
+      </div>
+
+      <!-- ============ CONTACT ============ -->
+      <section class="sec contact" id="contact">
+        <p class="mono eyebrow">( تواصل )</p>
+        <h2
+          class="serif contact__title"
+          style="direction: rtl; text-align: right"
+        >
+          لنبدأ <em>من جديد</em><br />معًا.
+        </h2>
+        <ul class="contact__list" style="direction: rtl; text-align: right">
+          <li>
+            <a href="mailto:ahashish004@gmail.com"
+              ><span class="mono">البريد الإلكتروني</span
+              ><b class="serif">ahashish004@gmail.com</b><i>↗</i></a
+            >
+          </li>
+          <li>
+            <a href="https://wa.me/201080937338" target="_blank" rel="noopener"
+              ><span class="mono">واتساب</span
+              ><b class="serif">+20 108 093 7338</b><i>↗</i></a
+            >
+          </li>
+          <li>
+            <a
+              href="https://github.com/Ahmed-hashish04"
+              target="_blank"
+              rel="noopener"
+              ><span class="mono">GitHub</span
+              ><b class="serif">@Ahmed-hashish04</b><i>↗</i></a
+            >
+          </li>
+        </ul>
+        <footer
+          class="foot mono"
+          style="
+            direction: rtl;
+            text-align: right;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+          "
+        >
+          <span>© 2026 أحمد حشيش</span>
+          <button type="button" id="reloadBtn">
+            ↺ إعادة — العودة إلى الجولة الأولى
+          </button>
+        </footer>
+      </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+
+    <!-- سكريبت بسيط عشان يشغل الصوت مع ضرب النار (حطيته هنا عشان ميحتاجش تعدل script.js) -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const gunSound = document.getElementById("gunSound");
+        let audioUnlocked = false;
+
+        // المتصفحات بتمنع الصوت لحد ما المستخدم يدوس في أي حتة
+        document.body.addEventListener(
+          "click",
+          () => {
+            audioUnlocked = true;
+          },
+          { once: true }
+        );
+        document.body.addEventListener(
+          "wheel",
+          () => {
+            audioUnlocked = true;
+          },
+          { once: true }
+        );
+
+        // تشغيل الصوت عند الضغط أو السكرول
+        window.addEventListener("mousedown", () => {
+          if (audioUnlocked && gunSound) {
+            gunSound.currentTime = 0;
+            gunSound.play().catch((e) => console.log(e));
+          }
+        });
+
+        window.addEventListener("wheel", () => {
+          if (audioUnlocked && gunSound) {
+            gunSound.currentTime = 0;
+            gunSound.play().catch((e) => console.log(e));
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
